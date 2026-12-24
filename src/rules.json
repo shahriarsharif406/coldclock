@@ -1,0 +1,182 @@
+{
+  "_meta": {
+    "purpose": "ColdClock rules table. Every rule links to a source and carries a verification status. Engine reads only this file.",
+    "built": "2026-12-15",
+    "default_when_unsure": "discard_or_ask_pharmacist",
+    "temp_units": "C"
+  },
+  "rules": [
+    {
+      "id": "ozempic_pen_inuse",
+      "drug": "Ozempic (semaglutide) pen",
+      "state": "in_use",
+      "fridge_c": [2, 8],
+      "room_c": [15, 30],
+      "room_max_days": 56,
+      "fridge_after_room": "allowed",
+      "freeze": "discard",
+      "extra": "Total in-use limit 56 days whether fridge or room temp. Protect from excessive heat and sunlight.",
+      "status": "Verified",
+      "source": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/209637s038lbl.pdf",
+      "label_rev": "05/2026",
+      "evidence_id": "E33"
+    },
+    {
+      "id": "ozempic_pen_unopened",
+      "drug": "Ozempic (semaglutide) pen",
+      "state": "unopened",
+      "fridge_c": [2, 8],
+      "room_c": null,
+      "room_max_days": null,
+      "freeze": "discard",
+      "extra": "Label text read states fridge before first use and gives no unrefrigerated allowance for the pen. Engine must answer 'ask pharmacist'.",
+      "status": "Verified",
+      "source": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/209637s038lbl.pdf",
+      "label_rev": "05/2026",
+      "evidence_id": "E33"
+    },
+    {
+      "id": "mounjaro_single_dose",
+      "drug": "Mounjaro (tirzepatide) single-dose pen or vial",
+      "state": "unopened",
+      "fridge_c": [2, 8],
+      "room_c": [null, 30],
+      "room_max_days": 21,
+      "fridge_after_room": "not_stated_treat_as_no",
+      "freeze": "discard",
+      "extra": "21 days is a running total at room temperature. Keep in carton, protect from light.",
+      "status": "Verified",
+      "source": "https://pi.lilly.com/us/mounjaro-us-mg.pdf?s=pi",
+      "label_rev": "11/2026",
+      "evidence_id": "E34"
+    },
+    {
+      "id": "mounjaro_kwikpen",
+      "drug": "Mounjaro (tirzepatide) KwikPen or multi-dose vial",
+      "state": "any",
+      "fridge_c": [2, 8],
+      "room_c": [null, 30],
+      "room_max_days": 30,
+      "freeze": "discard",
+      "extra": "Discard 30 days after first use, 30 days at room temp, or after 4 weekly doses, whichever first.",
+      "status": "Verified",
+      "source": "https://pi.lilly.com/us/mounjaro-us-mg.pdf?s=pi",
+      "label_rev": "11/2026",
+      "evidence_id": "E34"
+    },
+    {
+      "id": "wegovy_pen",
+      "drug": "Wegovy (semaglutide) pen",
+      "state": "unopened",
+      "fridge_c": [2, 8],
+      "room_c": [8, 30],
+      "room_max_days": 28,
+      "freeze": "discard",
+      "extra": "Figure from secondary sources only. FDA label section 16 not reached.",
+      "status": "Inferred",
+      "source": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s029lbl.pdf",
+      "label_rev": "03/2026",
+      "evidence_id": "E37"
+    },
+    {
+      "id": "zepbound_single_dose",
+      "drug": "Zepbound (tirzepatide) single-dose pen or vial",
+      "state": "unopened",
+      "fridge_c": [2, 8],
+      "room_c": [null, 30],
+      "room_max_days": 21,
+      "freeze": "discard",
+      "extra": "Matches Mounjaro pattern. Zepbound label not read.",
+      "status": "Inferred",
+      "source": "https://www.healthline.com/health/drugs/how-long-can-zepbound-be-unrefrigerated",
+      "label_rev": null,
+      "evidence_id": "E38"
+    },
+    {
+      "id": "lantus_vial_inuse",
+      "drug": "Lantus (insulin glargine) 10 mL vial",
+      "state": "in_use",
+      "fridge_c": [2, 8],
+      "room_c": [null, 30],
+      "room_max_days": 28,
+      "freeze": "discard",
+      "extra": "28 days total, fridge or room temp. Protect from direct heat and light.",
+      "status": "Verified",
+      "source": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/021081s072lbl.pdf",
+      "label_rev": "05/2019",
+      "evidence_id": "E36"
+    },
+    {
+      "id": "lantus_pen_inuse",
+      "drug": "Lantus (insulin glargine) SoloStar pen",
+      "state": "in_use",
+      "fridge_c": null,
+      "room_c": [null, 30],
+      "room_max_days": 28,
+      "freeze": "discard",
+      "extra": "In-use pen: room temperature only, do not refrigerate.",
+      "status": "Verified",
+      "source": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/021081s072lbl.pdf",
+      "label_rev": "05/2019",
+      "evidence_id": "E36"
+    },
+    {
+      "id": "lantus_unopened",
+      "drug": "Lantus (insulin glargine) vial or pen",
+      "state": "unopened",
+      "fridge_c": [2, 8],
+      "room_c": [null, 30],
+      "room_max_days": 28,
+      "freeze": "discard",
+      "extra": "Unopened at room temp: 28 days. Fridge: until expiry.",
+      "status": "Verified",
+      "source": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/021081s072lbl.pdf",
+      "label_rev": "05/2019",
+      "evidence_id": "E36"
+    },
+    {
+      "id": "insulin_fda_emergency",
+      "drug": "Insulin (general, emergency guidance)",
+      "state": "any",
+      "fridge_c": [2, 8],
+      "room_c": [15, 30],
+      "room_max_days": 28,
+      "freeze": "discard",
+      "extra": "FDA emergency page: 59-86F up to 28 days for vials and cartridges; Awiqli 12 weeks.",
+      "status": "Verified",
+      "source": "https://www.fda.gov/drugs/emergency-preparedness-drugs/information-regarding-insulin-storage-and-switching-between-products-emergency",
+      "label_rev": null,
+      "evidence_id": "E28"
+    },
+    {
+      "id": "epipen",
+      "drug": "EpiPen / EpiPen Jr (epinephrine auto-injector)",
+      "state": "any",
+      "fridge_c": null,
+      "room_c": [20, 25],
+      "excursion_c": [15, 30],
+      "room_max_days": null,
+      "refrigerate": "never",
+      "freeze": "discard",
+      "extra": "Do not refrigerate. Protect from light. Replace if solution is discolored or has precipitate. Hot car is a red-zone case.",
+      "status": "Verified",
+      "source": "https://www.epipen.com/-/media/files/epipen/prescribing%20information.pdf",
+      "label_rev": "~2012 copy; recheck DailyMed",
+      "evidence_id": "E35"
+    }
+  ],
+  "evidence_lens": [
+    {
+      "drug": "Insulin",
+      "note": "Study found no loss of activity of tested insulins at 25-37C oscillating for up to 3 months. Context only; never changes the traffic light.",
+      "source": "https://www.eurekalert.org/news-releases/1006064",
+      "evidence_id": "E29"
+    },
+    {
+      "drug": "Insulin (no fridge)",
+      "note": "MSF uses terracotta pots for Rohingya refugees in Bangladesh.",
+      "source": "https://en.ilsole24ore.com/art/un-vaso-terracotta-conservare-l-insulina-cosi-msf-aiuta-rifugiati-rohingya-diabete-AJUTCxFC",
+      "evidence_id": "E30"
+    }
+  ]
+}
