@@ -129,6 +129,69 @@ export function createScene(canvas: HTMLCanvasElement): SceneApi | null {
   pen.rotation.z = 0.05;
   scene.add(pen);
 
+
+  // printed label band on the pen
+  const labelCanvas = document.createElement("canvas");
+  labelCanvas.width = 512; labelCanvas.height = 256;
+  {
+    const g = labelCanvas.getContext("2d")!;
+    g.clearRect(0, 0, 512, 256);
+    g.fillStyle = "#ffffff";
+    g.font = "800 58px Outfit, system-ui, sans-serif";
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("ColdClock", 256, 100);
+    g.lineWidth = 6; g.strokeStyle = "#ffffff"; g.lineCap = "round";
+    g.beginPath(); g.arc(256, 184, 26, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.moveTo(256, 184); g.lineTo(256, 166); g.moveTo(256, 184); g.lineTo(270, 192); g.stroke();
+  }
+  const labelTex = new THREE.CanvasTexture(labelCanvas);
+  labelTex.colorSpace = THREE.SRGBColorSpace;
+  labelTex.anisotropy = 4;
+  const labelBand = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.29, 0.29, 0.7, 64, 1, true),
+    new THREE.MeshStandardMaterial({ map: labelTex, transparent: true, roughness: 0.4 }),
+  );
+  labelBand.position.y = 1.72;
+  pen.add(labelBand);
+
+  // glass thermometer tower
+  const thermo = new THREE.Group();
+  thermo.position.set(1.95, 0, 0.9);
+  const tube = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.1, 0.1, 2.6, 32),
+    new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.05, transmission: 0.92, thickness: 0.2, ior: 1.4, transparent: true, opacity: 0.55 }),
+  );
+  tube.position.y = 1.75;
+  tube.castShadow = true;
+  thermo.add(tube);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.42, 0.3, 40), new THREE.MeshStandardMaterial({ color: 0xf1e3cf, roughness: 0.55 }));
+  base.position.y = 0.15; base.castShadow = true;
+  thermo.add(base);
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.22, 32, 32), new THREE.MeshStandardMaterial({ color: VERDICT_COLOR.idle, emissive: VERDICT_COLOR.idle, emissiveIntensity: 0.5, roughness: 0.3 }));
+  bulb.position.y = 0.52;
+  thermo.add(bulb);
+  const merc = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 2.4, 20), bulb.material as THREE.Material);
+  merc.geometry.translate(0, 1.2, 0);
+  merc.position.y = 0.55;
+  merc.scale.y = 0.2;
+  thermo.add(merc);
+  const tmat = new THREE.MeshStandardMaterial({ color: 0x0d2b2e, roughness: 0.6 });
+  for (let i = 0; i < 9; i++) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(i % 4 === 0 ? 0.2 : 0.12, 0.025, 0.025), tmat);
+    m.position.set(0.17 + (i % 4 === 0 ? 0.04 : 0), 0.8 + i * 0.26, 0);
+    thermo.add(m);
+  }
+  scene.add(thermo);
+
+  // glowing ring on the floor in the verdict colour
+  const floorGlow = new THREE.Mesh(
+    new THREE.RingGeometry(1.2, 2.2, 96),
+    new THREE.MeshBasicMaterial({ color: VERDICT_COLOR.idle, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }),
+  );
+  floorGlow.rotation.x = -Math.PI / 2;
+  floorGlow.position.y = 0.02;
+  scene.add(floorGlow);
+
   // clock ring behind the pen
   const ring = new THREE.Group();
   ring.position.set(0, 1.85, -1.1);
@@ -182,9 +245,23 @@ export function createScene(canvas: HTMLCanvasElement): SceneApi | null {
     hazeSeed.push(Math.random());
   }
 
+
+  // drifting light motes
+  const MN = 90;
+  const moteGeo = new THREE.BufferGeometry();
+  const motePos = new Float32Array(MN * 3);
+  const moteSeed: number[] = [];
+  for (let i = 0; i < MN; i++) { moteSeed.push(Math.random()); motePos[i * 3] = (Math.random() - 0.5) * 12; motePos[i * 3 + 1] = Math.random() * 6; motePos[i * 3 + 2] = (Math.random() - 0.5) * 6; }
+  moteGeo.setAttribute("position", new THREE.BufferAttribute(motePos, 3));
+  const moteMat = new THREE.PointsMaterial({ map: glowTex, size: 0.16, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffffff });
+  const motes = new THREE.Points(moteGeo, moteMat);
+  scene.add(motes);
+
   // state
   const target = { color: new THREE.Color(VERDICT_COLOR.idle), fraction: 1, heat: 0 };
-  const cur = { color: new THREE.Color(VERDICT_COLOR.idle), fraction: 1, heat: 0 };
+  const cur = { color: new THREE.Color(VERDICT_COLOR.idle), fraction: reduce ? 1 : 0.02, heat: 0 };
+  let intro = reduce ? 1 : 0;
+  let baseZ = 9.4;
   let arcFraction = -1;
 
   const rebuildArc = (f: number) => {
@@ -200,7 +277,8 @@ export function createScene(canvas: HTMLCanvasElement): SceneApi | null {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // keep the scene visible on narrow screens: pull the camera back and shift it
-    camera.position.z = w / h < 0.9 ? 13.5 : 9.4;
+    baseZ = w / h < 0.9 ? 13.5 : 9.4;
+    camera.position.z = baseZ;
     camera.position.x = w / h < 0.9 ? 0 : -1.4;
     camera.position.y = w / h < 0.9 ? 3.2 : 2.2;
     camera.lookAt(camera.position.x * 0.2, w / h < 0.9 ? -0.2 : 1.5, 0);
@@ -230,7 +308,18 @@ export function createScene(canvas: HTMLCanvasElement): SceneApi | null {
     cur.fraction += (target.fraction - cur.fraction) * k;
     cur.heat += (target.heat - cur.heat) * k;
 
+    if (intro < 1) {
+      intro = Math.min(1, intro + dt / 2.4);
+      const e = 1 - Math.pow(1 - intro, 3);
+      camera.position.z = baseZ + (1 - e) * 5;
+      camera.lookAt(camera.position.x * 0.2, w0() ? -0.2 : 1.5, 0);
+      pen.scale.setScalar(0.4 + e * 0.6);
+    }
     arcMat.color.copy(cur.color).multiplyScalar(0.82);
+    (bulb.material as THREE.MeshStandardMaterial).color.copy(cur.color);
+    (bulb.material as THREE.MeshStandardMaterial).emissive.copy(cur.color);
+    (floorGlow.material as THREE.MeshBasicMaterial).color.copy(cur.color);
+    merc.scale.y = 0.18 + cur.heat * 0.82;
     arcMat.emissive.copy(cur.color);
     rim.color.copy(cur.color);
     if (Math.abs(cur.fraction - arcFraction) > 0.003) rebuildArc(cur.fraction);
@@ -245,6 +334,16 @@ export function createScene(canvas: HTMLCanvasElement): SceneApi | null {
       ring.rotation.y = Math.sin(tt * 0.3) * 0.12;
       camera.position.y += ((w0() ? 3.2 : 2.2) + -my * 0.4 - camera.position.y) * 0.04;
       ring.position.x = mx * 0.15;
+      (floorGlow.material as THREE.MeshBasicMaterial).opacity = 0.3 + Math.sin(tt * 1.6) * 0.08;
+      floorGlow.scale.setScalar(1 + Math.sin(tt * 1.2) * 0.03);
+      const mp = moteGeo.attributes.position as THREE.BufferAttribute;
+      for (let i = 0; i < MN; i++) {
+        let y = mp.getY(i) + dt * (0.12 + moteSeed[i] * 0.25);
+        if (y > 6) y = 0;
+        mp.setY(i, y);
+        mp.setX(i, mp.getX(i) + Math.sin(tt * 0.5 + i) * dt * 0.1);
+      }
+      mp.needsUpdate = true;
     }
 
     for (let i = 0; i < N; i++) {

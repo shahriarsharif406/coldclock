@@ -150,7 +150,14 @@ function renderRows() {
   });
 }
 
-const ICON: Record<Verdict, string> = { idle: "•", safe: "✓", caution: "!", ask: "?", discard: "✕" };
+const svg = (d: string) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICON: Record<Verdict, string> = {
+  idle: svg('<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>'),
+  safe: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  caution: svg('<path d="M12 5v9"/><path d="M12 19h.01"/>'),
+  ask: svg('<path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4"/><path d="M12 19h.01"/>'),
+  discard: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
+};
 
 function update() {
   const events = toEvents();
@@ -164,8 +171,10 @@ function update() {
       ? t(S.lang, "daysLeft", { n: (Math.round(left * 10) / 10).toString() })
       : "";
   const estimated = events.some((e) => e.estimated && e.hours > 0);
+  const pct = res.limitDays !== null && res.verdict !== "ask" ? Math.max(0, Math.min(100, (res.roomDaysUsed / res.limitDays) * 100)) : null;
   $("#result").innerHTML = `
     <div class="verdict v-${res.verdict}"><span class="ic" aria-hidden="true">${ICON[res.verdict]}</span><div><div class="vt">${t(S.lang, res.verdict)}</div>${sub ? `<div class="vs">${sub}</div>` : ""}</div></div>
+    ${pct !== null ? `<div class="bar" role="img" aria-label="${Math.round(pct)}%"><i style="width:${pct}%"></i></div>` : ""}
     <ul class="why">${res.reasons.map((r) => `<li class="l-${r.level}">${t(S.lang, "r_" + r.code, r.params)}</li>`).join("")}</ul>
     <div class="meta">
       <span class="pill ${res.unverified ? "warn" : "ok"}">${res.unverified ? t(S.lang, "unverified") : t(S.lang, "verified")}</span>

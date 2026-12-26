@@ -104,3 +104,16 @@ details p { margin: 8px 0 0; line-height: 1.4; }
   .top { position: fixed; top: 0; left: 0; right: 0; }
 }
 @media (prefers-reduced-motion: reduce) { body { transition: none; } }
+
+.ic { color: inherit; }
+.ic svg { display: block; }
+.bar { height: 8px; border-radius: 99px; background: #e4eef0; margin: 10px 0 0; overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #12b5e5, #1fbf6b, #ffb020, #e5383b); background-size: 100vw 100%; transition: width 0.7s cubic-bezier(.2,.8,.2,1); }
+.card { animation: rise 0.9s cubic-bezier(.2,.8,.2,1) both; }
+.brand { animation: rise 0.7s 0.1s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.dot { animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.12); } }
+.chip { transition: transform 0.15s, background 0.2s; }
+.chip:hover { transform: translateY(-1px); }
+@media (prefers-reduced-motion: reduce) { .card, .brand, .dot { animation: none; } .bar i { transition: none; } }
