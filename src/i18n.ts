@@ -53,6 +53,7 @@ const en: Dict = {
   r_withinRange: "Temperature stayed within the label range.",
   r_unverifiedRule: "This rule comes from secondary sources and is not yet verified in the label. Not shown as safe.",
   r_returnFridgeUnclear: "The label we read does not say if it may go back in the fridge. The room-temperature clock keeps running.",
+  r_noReturnFridge: "The label says not to put it back in the fridge once it has been at room temperature. Check the days used.",
   r_noExposure: "Nothing recorded yet.",
 };
 
@@ -87,6 +88,7 @@ const bn: Dict = {
   r_withinRange: "তাপমাত্রা লেবেলের সীমার মধ্যে ছিল।",
   r_unverifiedRule: "এই নিয়ম দ্বিতীয় স্তরের সোর্স থেকে, লেবেলে এখনো যাচাই হয়নি। তাই নিরাপদ দেখানো হচ্ছে না।",
   r_returnFridgeUnclear: "আমরা যে লেবেল পড়েছি তাতে ফ্রিজে ফেরানো যাবে কি না বলা নেই। ঘরের তাপমাত্রার ঘড়ি চলতেই থাকে।",
+  r_noReturnFridge: "লেবেলে বলা আছে, একবার ঘরের তাপমাত্রায় থাকলে আর ফ্রিজে ফেরানো যাবে না। ব্যবহৃত দিন মিলিয়ে নিন।",
   r_noExposure: "এখনো কিছু যোগ করা হয়নি।",
 };
 
@@ -121,6 +123,7 @@ const es: Dict = {
   r_withinRange: "La temperatura se mantuvo dentro del rango de la etiqueta.",
   r_unverifiedRule: "Esta regla viene de fuentes secundarias y aún no está verificada en la etiqueta. No se muestra como segura.",
   r_returnFridgeUnclear: "La etiqueta que leímos no dice si puede volver a la nevera. El reloj de temperatura ambiente sigue corriendo.",
+  r_noReturnFridge: "La etiqueta indica no volver a ponerlo en la nevera una vez a temperatura ambiente. Revise los días usados.",
   r_noExposure: "Aún no hay nada registrado.",
 };
 
@@ -155,6 +158,7 @@ const hi: Dict = {
   r_withinRange: "तापमान लेबल की सीमा में रहा।",
   r_unverifiedRule: "यह नियम द्वितीयक स्रोतों से है और लेबल में अभी सत्यापित नहीं। सुरक्षित नहीं दिखाया जा रहा।",
   r_returnFridgeUnclear: "हमने जो लेबल पढ़ा उसमें नहीं लिखा कि इसे वापस फ्रिज में रख सकते हैं या नहीं। कमरे के तापमान की घड़ी चलती रहती है।",
+  r_noReturnFridge: "लेबल कहता है कि एक बार कमरे के तापमान पर रहने के बाद इसे वापस फ्रिज में न रखें। इस्तेमाल हुए दिन जाँचें।",
   r_noExposure: "अभी कुछ दर्ज नहीं।",
 };
 
@@ -189,6 +193,7 @@ const ar: Dict = {
   r_withinRange: "بقيت الحرارة ضمن نطاق الملصق.",
   r_unverifiedRule: "هذه القاعدة من مصادر ثانوية ولم تُتحقّق في الملصق بعد. لا تُعرض كآمنة.",
   r_returnFridgeUnclear: "الملصق الذي قرأناه لا يوضح إن كان يمكن إعادته للثلاجة. ساعة حرارة الغرفة تستمر.",
+  r_noReturnFridge: "يقول الملصق ألا تعيده إلى الثلاجة بعد تركه في حرارة الغرفة. تحقق من الأيام المستخدمة.",
   r_noExposure: "لم يُسجَّل شيء بعد.",
 };
 

@@ -10,8 +10,14 @@
       "id": "ozempic_pen_inuse",
       "drug": "Ozempic (semaglutide) pen",
       "state": "in_use",
-      "fridge_c": [2, 8],
-      "room_c": [15, 30],
+      "fridge_c": [
+        2,
+        8
+      ],
+      "room_c": [
+        15,
+        30
+      ],
       "room_max_days": 56,
       "fridge_after_room": "allowed",
       "freeze": "discard",
@@ -25,7 +31,10 @@
       "id": "ozempic_pen_unopened",
       "drug": "Ozempic (semaglutide) pen",
       "state": "unopened",
-      "fridge_c": [2, 8],
+      "fridge_c": [
+        2,
+        8
+      ],
       "room_c": null,
       "room_max_days": null,
       "freeze": "discard",
@@ -39,8 +48,14 @@
       "id": "mounjaro_single_dose",
       "drug": "Mounjaro (tirzepatide) single-dose pen or vial",
       "state": "unopened",
-      "fridge_c": [2, 8],
-      "room_c": [null, 30],
+      "fridge_c": [
+        2,
+        8
+      ],
+      "room_c": [
+        null,
+        30
+      ],
       "room_max_days": 21,
       "fridge_after_room": "not_stated_treat_as_no",
       "freeze": "discard",
@@ -54,8 +69,14 @@
       "id": "mounjaro_kwikpen",
       "drug": "Mounjaro (tirzepatide) KwikPen or multi-dose vial",
       "state": "any",
-      "fridge_c": [2, 8],
-      "room_c": [null, 30],
+      "fridge_c": [
+        2,
+        8
+      ],
+      "room_c": [
+        null,
+        30
+      ],
       "room_max_days": 30,
       "freeze": "discard",
       "extra": "Discard 30 days after first use, 30 days at room temp, or after 4 weekly doses, whichever first.",
@@ -68,36 +89,56 @@
       "id": "wegovy_pen",
       "drug": "Wegovy (semaglutide) pen",
       "state": "unopened",
-      "fridge_c": [2, 8],
-      "room_c": [8, 30],
+      "fridge_c": [
+        2,
+        8
+      ],
+      "room_c": [
+        8,
+        30
+      ],
       "room_max_days": 28,
       "freeze": "discard",
-      "extra": "Figure from secondary sources only. FDA label section 16 not reached.",
-      "status": "Inferred",
-      "source": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s029lbl.pdf",
-      "label_rev": "03/2026",
-      "evidence_id": "E37"
+      "extra": "Before cap removal the pen may be kept at 8-30 C for up to 28 days. Keep in carton. The label does not say it may go back to the fridge.",
+      "status": "Verified",
+      "source": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/218316s007lbl.pdf",
+      "label_rev": "06/2026",
+      "evidence_id": "E37",
+      "fridge_after_room": "not_stated_treat_as_no"
     },
     {
       "id": "zepbound_single_dose",
       "drug": "Zepbound (tirzepatide) single-dose pen or vial",
       "state": "unopened",
-      "fridge_c": [2, 8],
-      "room_c": [null, 30],
+      "fridge_c": [
+        2,
+        8
+      ],
+      "room_c": [
+        null,
+        30
+      ],
       "room_max_days": 21,
       "freeze": "discard",
-      "extra": "Matches Mounjaro pattern. Zepbound label not read.",
-      "status": "Inferred",
-      "source": "https://www.healthline.com/health/drugs/how-long-can-zepbound-be-unrefrigerated",
-      "label_rev": null,
-      "evidence_id": "E38"
+      "extra": "If stored at room temperature up to 30 C, do not return it to the refrigerator. Discard if not used within 21 days after removal.",
+      "status": "Verified",
+      "source": "https://pi.lilly.com/us/zepbound-us-mg.pdf",
+      "label_rev": "Lilly Medication Guide (current)",
+      "evidence_id": "E38",
+      "fridge_after_room": "no"
     },
     {
       "id": "lantus_vial_inuse",
       "drug": "Lantus (insulin glargine) 10 mL vial",
       "state": "in_use",
-      "fridge_c": [2, 8],
-      "room_c": [null, 30],
+      "fridge_c": [
+        2,
+        8
+      ],
+      "room_c": [
+        null,
+        30
+      ],
       "room_max_days": 28,
       "freeze": "discard",
       "extra": "28 days total, fridge or room temp. Protect from direct heat and light.",
@@ -111,7 +152,10 @@
       "drug": "Lantus (insulin glargine) SoloStar pen",
       "state": "in_use",
       "fridge_c": null,
-      "room_c": [null, 30],
+      "room_c": [
+        null,
+        30
+      ],
       "room_max_days": 28,
       "freeze": "discard",
       "extra": "In-use pen: room temperature only, do not refrigerate.",
@@ -124,8 +168,14 @@
       "id": "lantus_unopened",
       "drug": "Lantus (insulin glargine) vial or pen",
       "state": "unopened",
-      "fridge_c": [2, 8],
-      "room_c": [null, 30],
+      "fridge_c": [
+        2,
+        8
+      ],
+      "room_c": [
+        null,
+        30
+      ],
       "room_max_days": 28,
       "freeze": "discard",
       "extra": "Unopened at room temp: 28 days. Fridge: until expiry.",
@@ -138,8 +188,14 @@
       "id": "insulin_fda_emergency",
       "drug": "Insulin (general, emergency guidance)",
       "state": "any",
-      "fridge_c": [2, 8],
-      "room_c": [15, 30],
+      "fridge_c": [
+        2,
+        8
+      ],
+      "room_c": [
+        15,
+        30
+      ],
       "room_max_days": 28,
       "freeze": "discard",
       "extra": "FDA emergency page: 59-86F up to 28 days for vials and cartridges; Awiqli 12 weeks.",
@@ -153,15 +209,21 @@
       "drug": "EpiPen / EpiPen Jr (epinephrine auto-injector)",
       "state": "any",
       "fridge_c": null,
-      "room_c": [20, 25],
-      "excursion_c": [15, 30],
+      "room_c": [
+        20,
+        25
+      ],
+      "excursion_c": [
+        15,
+        30
+      ],
       "room_max_days": null,
       "refrigerate": "never",
       "freeze": "discard",
       "extra": "Do not refrigerate. Protect from light. Replace if solution is discolored or has precipitate. Hot car is a red-zone case.",
       "status": "Verified",
-      "source": "https://www.epipen.com/-/media/files/epipen/prescribing%20information.pdf",
-      "label_rev": "~2012 copy; recheck DailyMed",
+      "source": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/019430Orig1s120lbl.pdf",
+      "label_rev": "03/2026",
       "evidence_id": "E35"
     }
   ],

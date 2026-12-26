@@ -122,8 +122,10 @@ export function evaluate(ruleId: string, priorRoomDays: number, events: Ev[]): R
     roomHours += e.hours;
   }
 
-  if (fridgeAfterRoom && rule.fridge_after_room && rule.fridge_after_room.startsWith("not_stated"))
-    add("returnFridgeUnclear", "caution");
+  if (fridgeAfterRoom && rule.fridge_after_room) {
+    if (rule.fridge_after_room.startsWith("not_stated")) add("returnFridgeUnclear", "caution");
+    else if (rule.fridge_after_room === "no") add("noReturnFridge", "caution");
+  }
 
   const roomDaysUsed = priorRoomDays + roomHours / 24;
   const limit = rule.room_max_days;

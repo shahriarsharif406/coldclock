@@ -22,7 +22,7 @@ No AI model runs inside the app. The project was designed and coded with Claude 
 - We did not find a tool combining these, in a limited search. That is not proof that none exists.
 
 ## Limits
-Decision aid, not medical advice. Indoor and car temperatures are estimates. Lantus (2019) and EpiPen (older copy) label copies should be rechecked on DailyMed. Wegovy and Zepbound rules are unverified and never shown green. Saxenda is not included.
+Decision aid, not medical advice. Indoor and car temperatures are estimates. EpiPen (FDA label 3/2026), Wegovy (6/2026) and Zepbound (Lilly Medication Guide) were read in the current label. The Lantus rule comes from the FDA 2019 label copy, which matches later secondary tables; a newer copy was not read. Saxenda and KwikPen forms are not included. A rule that is not Verified can never show green.
 
 ## Run
 ```

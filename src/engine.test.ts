@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { evaluate, placeRange, type Ev } from "./engine";
+import { evaluate, placeRange, ruleById, type Ev } from "./engine";
 
 const ev = (place: Ev["place"], hours: number, tMin: number, tMax: number, extra: Partial<Ev> = {}): Ev => ({
   id: Math.random().toString(36).slice(2), place, hours, tMin, tMax, estimated: false, ...extra,
@@ -37,8 +37,24 @@ describe("ColdClock engine", () => {
   it("in-use Ozempic 30 days at 28C is safe", () => {
     expect(evaluate("ozempic_pen_inuse", 0, [ev("room", 720, 27, 29)]).verdict).toBe("safe");
   });
-  it("unverified Wegovy rule never gives green", () => {
-    expect(evaluate("wegovy_pen", 0, [ev("room", 24, 24, 26)]).verdict).toBe("caution");
+  it("a rule that is not Verified never gives green", () => {
+    const r = ruleById("wegovy_pen")!;
+    const old = r.status;
+    r.status = "Inferred";
+    try {
+      expect(evaluate("wegovy_pen", 0, [ev("room", 24, 24, 26)]).verdict).toBe("caution");
+    } finally {
+      r.status = old;
+    }
+  });
+  it("Wegovy (label read): 1 day at 25C is safe, 29 days is discard", () => {
+    expect(evaluate("wegovy_pen", 0, [ev("room", 24, 24, 26)]).verdict).toBe("safe");
+    expect(evaluate("wegovy_pen", 0, [ev("room", 29 * 24, 24, 26)]).verdict).toBe("discard");
+  });
+  it("Zepbound: back in the fridge after room time is flagged, label says do not", () => {
+    const r = evaluate("zepbound_single_dose", 0, [ev("room", 24, 24, 26), ev("fridge", 24, 3, 6)]);
+    expect(r.reasons.some((x) => x.code === "noReturnFridge")).toBe(true);
+    expect(r.verdict).toBe("caution");
   });
   it("frozen is discard", () => {
     expect(evaluate("lantus_unopened", 0, [ev("custom", 1, -3, -1)]).verdict).toBe("discard");
